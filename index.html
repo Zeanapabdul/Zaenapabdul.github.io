@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>For My Love ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Cute Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --bg-gradient: radial-gradient(circle at top, #ff9aee, #ff7eb3, #ff758c, #ffb26b);
+            --accent: #ffebf7;
+            --accent-strong: #ffe066;
+            --text-main: #fff5fb;
+            --dark: #301934;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-gradient);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+        }
+
+        .wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            padding: 1.5rem;
+        }
+
+        .card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.09);
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            padding: 2.2rem 2.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(16px);
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background:
+                    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.15) 0, transparent 60%),
+                    radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.18) 0, transparent 60%);
+            opacity: 0.9;
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+
+        h1 {
+            position: relative;
+            font-family: "Pacifico", cursive;
+            font-size: 2.6rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+            z-index: 1;
+        }
+
+        h2 {
+            position: relative;
+            font-size: 1.1rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+            z-index: 1;
+        }
+
+        .pill {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.55rem 1.3rem;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            font-size: 0.9rem;
+            margin-bottom: 1.4rem;
+            z-index: 1;
+        }
+
+        .pill span.emoji {
+            font-size: 1.2rem;
+        }
+
+        .locked-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .countdown {
+            position: relative;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            margin-top: 0.5rem;
+            z-index: 1;
+        }
+
+        .countdown small {
+            display: block;
+            opacity: 0.8;
+            font-weight: 300;
+            margin-bottom: 0.25rem;
+        }
+
+        .countdown-time {
+            font-size: 1.3rem;
+        }
+
+        /* Surprise view text */
+        .highlight {
+            position: relative;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            opacity: 0.9;
+        }
+
+        .love-line {
+            position: relative;
+            font-size: 1rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            z-index: 1;
+        }
+
+        .gift-box {
+            position: relative;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.6rem 1.8rem;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #ffe6fa, #fff3d1);
+            color: #ff2b6a;
+            cursor: pointer;
+            transform-origin: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.22);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            z-index: 1;
+            transition: transform 0.18s ease-out, box-shadow 0.18s ease-out, opacity 0.3s ease-out;
+        }
+
+        .gift-box:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .gift-emoji {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gift-text-main {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .gift-text-sub {
+            font-size: 0.85rem;
+            margin-top: 0.1rem;
+            opacity: 0.85;
+        }
+
+        .tap-hint {
+            margin-top: 0.7rem;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .heart-orbit {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.7;
+        }
+
+        .orbit-heart {
+            position: absolute;
+            font-size: 1.3rem;
+            animation: floatOrbit 7s ease-in-out infinite;
+        }
+
+        .orbit-heart:nth-child(1) { left: 5%; top: 10%; animation-delay: 0s; }
+        .orbit-heart:nth-child(2) { right: 8%; top: 20%; animation-delay: 0.8s; }
+        .orbit-heart:nth-child(3) { left: 12%; bottom: 15%; animation-delay: 1.6s; }
+        .orbit-heart:nth-child(4) { right: 14%; bottom: 10%; animation-delay: 2.4s; }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Explosion & rain containers */
+        #heart-explosion,
+        #heart-rain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 999;
+        }
+
+        .heart {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 1.4rem;
+            filter: drop-shadow(0 0 6px rgba(0,0,0,0.4));
+            animation: blast 1.8s ease-out forwards;
+        }
+
+        @keyframes blast {
+            0% {
+                transform: translate(-50%, -50%) scale(0.2);
+                opacity: 1;
+            }
+            60% {
+                transform: translate(
+                        calc(-50% + var(--tx)),
+                        calc(-50% + var(--ty))
+                ) scale(1.4);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(
+                        calc(-50% + var(--tx) * 1.25),
+                        calc(-50% + var(--ty) * 1.25)
+                ) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        .rain-heart {
+            position: absolute;
+            top: -5%;
+            font-size: 1.6rem;
+            animation: fallHeart linear forwards;
+            filter: drop-shadow(0 0 6px rgba(0,0,0,0.4));
+        }
+
+        @keyframes fallHeart {
+            0% {
+                transform: translateY(0) scale(0.9);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) scale(1.05);
+                opacity: 0;
+            }
+        }
+
+        /* Message after blast */
+        .final-message {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 998;
+            opacity: 0;
+            transition: opacity 1.6s ease-out;
+        }
+
+        .final-message-inner {
+            max-width: 700px;
+            text-align: center;
+            padding: 1.7rem 2.1rem;
+            border-radius: 999px;
+            background: rgba(15, 0, 30, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
+        }
+
+        .final-title {
+            font-family: "Pacifico", cursive;
+            font-size: 1.7rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .final-text {
+            font-size: 0.95rem;
+            opacity: 0.92;
+        }
+
+        @keyframes floatOrbit {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-10px) scale(1.08);
+                opacity: 1;
+            }
+        }
+
+        /* PHOTO FRAME */
+        .photo-frame {
+            position: relative;
+            width: 230px;
+            height: 230px;
+            margin: 1.2rem auto 1.5rem auto;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 3px solid rgba(255,255,255,0.8);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(12px);
+            z-index: 1;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* SOCIAL BUTTONS */
+        .social-links {
+            margin-top: 1.6rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-btn {
+            padding: 0.65rem 1.1rem;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.6);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.92rem;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+            transition: transform 0.18s ease-out, box-shadow 0.18s ease-out;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+        }
+
+        .instagram-btn {
+            background: #d62976;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 1.7rem 1.4rem;
+                border-radius: 24px;
+            }
+
+            h1 {
+                font-size: 2.1rem;
+            }
+
+            .gift-box {
+                width: 100%;
+            }
+
+            .final-message-inner {
+                border-radius: 28px;
+            }
+
+            .social-links {
+                flex-direction: column;
+            }
+
+            .social-btn {
+                justify-content: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <!-- PUBLIC VIEW (no or wrong slug) -->
+    <div id="public-view" class="card hidden">
+        <div class="heart-orbit">
+            <span class="orbit-heart">💖</span>
+            <span class="orbit-heart">💜</span>
+            <span class="orbit-heart">💙</span>
+            <span class="orbit-heart">💛</span>
+        </div>
+
+        <h1>Celebrate Her Birthday 🎉</h1>
+        <h2>Help make her day brighter by sending her your love and wishes.</h2>
+
+        <div class="photo-frame">
+            <img src="HER_IMAGE_URL_HERE" alt="Her Picture">
+        </div>
+
+        <div class="pill">
+            <span class="emoji">🎂</span>
+            <span>Drop a message & make her smile</span>
+        </div>
+
+        <div class="social-links">
+            <a class="social-btn whatsapp-btn"
+               href="https://wa.me/2349033363406"
+               target="_blank" rel="noopener noreferrer">
+                💬 <span>WhatsApp</span>
+            </a>
+
+            <a class="social-btn instagram-btn"
+               href="https://instagram.com/zaenapabdul"
+               target="_blank" rel="noopener noreferrer">
+                📸 <span>Instagram</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- LOCKED VIEW (before 4 Dec 2025, correct slug only) -->
+    <div id="locked-view" class="card hidden">
+        <div class="heart-orbit">
+            <span class="orbit-heart">💖</span>
+            <span class="orbit-heart">💜</span>
+            <span class="orbit-heart">💙</span>
+            <span class="orbit-heart">💛</span>
+        </div>
+
+        <div class="locked-icon">🔒</div>
+        <h1>Top Secret Birthday Magic</h1>
+        <h2>Someone incredibly special has a surprise loading just for her…</h2>
+
+        <div class="pill">
+            <span class="emoji">⏳</span>
+            <span>Surprise unlocks on <strong>4 December 2025</strong></span>
+        </div>
+
+        <div class="countdown">
+            <small>Time left until the big reveal</small>
+            <span id="countdown-time" class="countdown-time">calculating…</span>
+        </div>
+    </div>
+
+    <!-- SURPRISE VIEW (on/after 4 Dec 2025, correct slug only) -->
+    <div id="surprise-view" class="card hidden">
+        <div class="heart-orbit">
+            <span class="orbit-heart">💖</span>
+            <span class="orbit-heart">💜</span>
+            <span class="orbit-heart">💙</span>
+            <span class="orbit-heart">💛</span>
+        </div>
+
+        <h1>Happy Birthday, My Love ❤️</h1>
+        <h2>Today is officially your day. The universe gets to brag about you a little louder.</h2>
+
+        <!-- PHOTO AREA -->
+        <div class="photo-frame">
+            <img src="man.jpg" alt="Her Picture">
+        </div>
+
+        <div class="pill">
+            <span class="emoji">🎂</span>
+            <span>Level 18: Unlocked, adored & celebrated</span>
+        </div>
+
+        <div class="highlight">Special Delivery</div>
+        <p class="love-line">
+            Inside this little box is a galaxy of hearts custom-made for you.
+            Tap it and let your screen feel what my heart does when I think of you.
+        </p>
+
+        <div id="gift-box" class="gift-box">
+            <div class="gift-emoji">🎁</div>
+            <div class="gift-text-main">Tap to Open</div>
+            <div class="gift-text-sub">Caution: Excessive heart explosion 💘</div>
+            <div class="tap-hint">Tap or click anywhere on the gift</div>
+        </div>
+
+        <!-- SOCIAL LINKS -->
+        <div class="social-links">
+            <a class="social-btn whatsapp-btn"
+               href="HER_WHATSAPP_LINK_HERE"
+               target="_blank" rel="noopener noreferrer">
+                💬 <span>WhatsApp</span>
+            </a>
+
+            <a class="social-btn instagram-btn"
+               href="https://instagram.com/zaenapabdul"
+               target="_blank" rel="noopener noreferrer">
+                📸 <span>Instagram</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Explosion & Rain layers -->
+<div id="heart-explosion"></div>
+<div id="heart-rain"></div>
+
+<!-- Final message overlay -->
+<div id="final-message" class="final-message">
+    <div class="final-message-inner">
+        <div class="final-title">You are my favorite “wow” 🤍</div>
+        <div class="final-text">
+            No animation, no effect, no amount of hearts on this screen will ever match how intensely I adore you.
+            Thank you for being you. Happy 18th birthday, my beautiful miracle. ❤️
+        </div>
+    </div>
+</div>
+
+<script>
+    // === CONFIG ===
+    // Change this to your secret slug.
+    // Example URL with slug:
+    //   https://yourdomain.com/birthday.html?slug=mysecretlove
+    const expectedSlug = "for_you";
+
+    // Surprise unlock date/time (local time)
+    const revealDate = new Date("2025-12-04T00:00:00");
+
+    const publicView = document.getElementById("public-view");
+    const lockedView = document.getElementById("locked-view");
+    const surpriseView = document.getElementById("surprise-view");
+    const countdownEl = document.getElementById("countdown-time");
+    const giftBox = document.getElementById("gift-box");
+    const explosionLayer = document.getElementById("heart-explosion");
+    const rainLayer = document.getElementById("heart-rain");
+    const finalMessage = document.getElementById("final-message");
+
+    let rainInterval = null;
+    let blastHasHappened = false;
+
+    function hasValidSlug() {
+        const params = new URLSearchParams(window.location.search);
+        const slug = params.get("slug");
+        return slug === expectedSlug;
+    }
+
+    function showPublic() {
+        publicView.classList.remove("hidden");
+        lockedView.classList.add("hidden");
+        surpriseView.classList.add("hidden");
+    }
+
+    function showLocked() {
+        publicView.classList.add("hidden");
+        lockedView.classList.remove("hidden");
+        surpriseView.classList.add("hidden");
+    }
+
+    function showSurprise() {
+        publicView.classList.add("hidden");
+        lockedView.classList.add("hidden");
+        surpriseView.classList.remove("hidden");
+    }
+
+    // --- TIME / LOCK LOGIC ---
+    function updateCountdown() {
+        // Only relevant when slug is valid
+        if (!hasValidSlug()) {
+            showPublic();
+            return;
+        }
+
+        const now = new Date();
+        const diff = revealDate - now;
+
+        if (diff <= 0) {
+            showSurprise();
+            if (countdownEl) {
+                countdownEl.textContent = "It’s time! Reload if you still see this.";
+            }
+            return;
+        }
+
+        const seconds = Math.floor(diff / 1000);
+        const days = Math.floor(seconds / (3600 * 24));
+        const hours = Math.floor((seconds % (3600 * 24)) / 3600);
+        const mins = Math.floor((seconds % 3600) / 60);
+        const secs = seconds % 60;
+
+        if (countdownEl) {
+            countdownEl.textContent =
+                `${days}d ${String(hours).padStart(2, "0")}h `
+                + `${String(mins).padStart(2, "0")}m `
+                + `${String(secs).padStart(2, "0")}s`;
+        }
+    }
+
+    function initView() {
+        const now = new Date();
+        const secret = hasValidSlug();
+
+        if (!secret) {
+            // No or wrong slug -> public celebration page only
+            showPublic();
+            return;
+        }
+
+        if (now >= revealDate) {
+            showSurprise();
+        } else {
+            showLocked();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+    }
+
+    // --- HEART EXPLOSION ---
+    const coloredHeartEmojis = ["❤️", "🧡", "💛", "💚", "💙", "💜", "💖", "💘", "💗"];
+    const redHeartEmoji = "❤️";
+
+    function createBlastHeart(isColoredPhase = true) {
+        const heart = document.createElement("span");
+        heart.classList.add("heart");
+
+        if (isColoredPhase) {
+            heart.textContent = coloredHeartEmojis[Math.floor(Math.random() * coloredHeartEmojis.length)];
+        } else {
+            heart.textContent = redHeartEmoji;
+        }
+
+        const angle = Math.random() * Math.PI * 2;
+        const power = 80 + Math.random() * 180; // distance
+
+        const tx = Math.cos(angle) * power;
+        const ty = Math.sin(angle) * power;
+
+        heart.style.setProperty("--tx", tx + "px");
+        heart.style.setProperty("--ty", ty + "px");
+
+        const size = 1.3 + Math.random() * 1.7;
+        heart.style.fontSize = size + "rem";
+
+        explosionLayer.appendChild(heart);
+
+        heart.addEventListener("animationend", () => {
+            heart.remove();
+        });
+    }
+
+    function doHeartBlast() {
+        // First phase: multi-colored explosion
+        const coloredDuration = 1200; // ms
+        const startTime = performance.now();
+
+        function spawnColored() {
+            const now = performance.now();
+            if (now - startTime < coloredDuration) {
+                for (let i = 0; i < 10; i++) {
+                    createBlastHeart(true);
+                }
+                requestAnimationFrame(spawnColored);
+            } else {
+                // Second phase: all red blast
+                const redStart = performance.now();
+                const redDuration = 800;
+
+                function spawnRed() {
+                    const now2 = performance.now();
+                    if (now2 - redStart < redDuration) {
+                        for (let i = 0; i < 12; i++) {
+                            createBlastHeart(false);
+                        }
+                        requestAnimationFrame(spawnRed);
+                    }
+                }
+                spawnRed();
+
+                // After explosions, show final message & start heart rain
+                setTimeout(() => {
+                    finalMessage.style.opacity = "1";
+                    startHeartRain();
+                }, 900);
+            }
+        }
+
+        spawnColored();
+    }
+
+    // --- HEART RAIN ---
+    function createRainHeart() {
+        const heart = document.createElement("span");
+        heart.classList.add("rain-heart");
+        heart.textContent = redHeartEmoji;
+
+        const startLeft = Math.random() * 100; // vw
+        heart.style.left = startLeft + "vw";
+
+        const size = 1.1 + Math.random() * 1.4;
+        heart.style.fontSize = size + "rem";
+
+        const duration = 4000 + Math.random() * 3500;
+        heart.style.animationDuration = duration + "ms";
+
+        rainLayer.appendChild(heart);
+
+        heart.addEventListener("animationend", () => heart.remove());
+    }
+
+    function startHeartRain() {
+        if (rainInterval) return;
+        rainInterval = setInterval(() => {
+            for (let i = 0; i < 3; i++) {
+                createRainHeart();
+            }
+        }, 350);
+    }
+
+    // --- INTERACTION ---
+    if (giftBox) {
+        giftBox.addEventListener("click", () => {
+            if (blastHasHappened) return;
+            blastHasHappened = true;
+
+            // Small punch animation
+            giftBox.style.transform = "scale(0.96)";
+            setTimeout(() => {
+                giftBox.style.transform = "scale(1.04)";
+                setTimeout(() => {
+                    giftBox.style.transform = "scale(0.85)";
+                }, 90);
+            }, 80);
+
+            setTimeout(() => {
+                giftBox.style.opacity = "0";
+                setTimeout(() => giftBox.remove(), 300);
+            }, 200);
+
+            doHeartBlast();
+        });
+    }
+
+    // Init
+    initView();
+</script>
+</body>
+</html>
